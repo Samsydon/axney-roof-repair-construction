@@ -2581,7 +2581,7 @@ document.querySelectorAll('.check-kinds input').forEach(function(c){c.addEventLi
 .ax-glide-host.ax-glide-left .ax-tab-glide{transition:transform var(--duration-3) ease-out,width var(--duration-6) var(--ax-btn-spring) var(--duration-1)}
 .ax-glide-host>[data-ax-btn]{z-index:1}
 .ax-glide-host.ax-glide-underline .ax-tab-glide{top:auto!important;bottom:0;height:var(--size-1)!important;border-radius:var(--radius-5)}
-.ax-glide-host.ax-glide-ready>[data-ax-btn].is-active,.ax-glide-host.ax-glide-ready>[data-ax-btn][aria-selected="true"]{background:transparent!important;box-shadow:var(--shadow-none,none)!important}
+.ax-glide-host.ax-glide-resyncing>[data-ax-btn]{transition:none!important} .ax-glide-host.ax-glide-ready>[data-ax-btn].is-active,.ax-glide-host.ax-glide-ready>[data-ax-btn][aria-selected="true"]{background:transparent!important;box-shadow:var(--shadow-none,none)!important}
 [data-ax-origin-menu]{transform-origin:var(--ax-origin-x,50%) var(--ax-origin-y,0%);transition:transform var(--duration-5) var(--ax-btn-spring),opacity var(--duration-4) ease}
 [data-ax-search]{display:inline-flex;align-items:center}
 [data-ax-search] input{width:var(--size-8-5);transition:width var(--duration-6) var(--ax-btn-spring)}
@@ -2623,7 +2623,7 @@ function enhance(root){
 function activeBtn(host){return host.querySelector(':scope > .is-active,:scope > [aria-selected="true"],:scope > [aria-pressed="true"]')||host.querySelector(":scope > [data-ax-btn]")}
 function glide(host,animate){
  var btn=activeBtn(host),ind=host.querySelector(":scope > .ax-tab-glide");if(!btn||!ind)return;
- var hr=host.getBoundingClientRect(),br=btn.getBoundingClientRect(),old=parseFloat(ind.dataset.x||"0"),x=br.left-hr.left;
+ var hr=host.getBoundingClientRect(),br=btn.getBoundingClientRect();if(br.width<1||br.height<1)return;var old=parseFloat(ind.dataset.x||"0"),x=br.left-hr.left;
  host.classList.toggle("ax-glide-right",x>old);host.classList.toggle("ax-glide-left",x<old);
  if(!animate||reduced.matches)ind.style.transition="none";
  ind.style.setProperty("--ax-glide-x",x+"px");ind.style.setProperty("--ax-glide-w",br.width+"px");
@@ -2631,12 +2631,15 @@ function glide(host,animate){
  ind.style.setProperty("--ax-glide-r",getComputedStyle(btn).borderRadius);ind.dataset.x=x;
  if(!animate||reduced.matches)requestAnimationFrame(function(){ind.style.transition=""});
 }
-function glideAll(){
+function glideAll(resync){/* axGlideResync v2: sampled glide ground re-sampled per theme, both toggle directions */
  document.querySelectorAll('.code-tabs,.svc-pills,.book-tabs,[role="tablist"]:not(.ax-review-dots),[data-ax-tab-glide]').forEach(function(host){
   var btns=host.querySelectorAll(":scope > [data-ax-btn]");if(btns.length<2)return;
-  if(!host.dataset.axGlideMode){var active=activeBtn(host),cs=active?getComputedStyle(active):null,bg=cs?cs.backgroundColor:"";
-  if(bg&&bg!=="rgba(0, 0, 0, 0)"&&bg!=="transparent"){host.dataset.axGlideMode="solid";host.style.setProperty("--ax-glide-bg",bg)}
-  else if(cs){host.dataset.axGlideMode="underline";host.classList.add("ax-glide-underline");host.style.setProperty("--ax-glide-bg",cs.borderBottomColor)}}
+  if(!host.dataset.axGlideMode||resync){var wasReady=host.classList.contains("ax-glide-ready");host.classList.add("ax-glide-resyncing");if(wasReady)host.classList.remove("ax-glide-ready");void host.offsetWidth;
+  var active=activeBtn(host),cs=active?getComputedStyle(active):null,bg=cs?cs.backgroundColor:"";
+  if(host.dataset.axGlideMode==="underline"&&cs){host.style.setProperty("--ax-glide-bg",cs.borderBottomColor)}
+  else if(bg&&bg!=="rgba(0, 0, 0, 0)"&&bg!=="transparent"){host.dataset.axGlideMode="solid";host.style.setProperty("--ax-glide-bg",bg)}
+  else if(cs){host.dataset.axGlideMode="underline";host.classList.add("ax-glide-underline");host.style.setProperty("--ax-glide-bg",cs.borderBottomColor)}
+  if(wasReady)host.classList.add("ax-glide-ready");host.classList.remove("ax-glide-resyncing")}
   if(!host.querySelector(":scope > .ax-tab-glide")){
    var ind=document.createElement("span");ind.className="ax-tab-glide";ind.setAttribute("aria-hidden","true");host.prepend(ind);
   }
@@ -2692,7 +2695,7 @@ document.addEventListener("input",function(e){
  clearTimeout(range._axTiltTimer);range._axTiltTimer=setTimeout(function(){if(bubble)bubble.style.setProperty("--ax-tilt","0deg")},180);
 });
 new MutationObserver(function(m){m.forEach(function(x){x.addedNodes.forEach(function(n){if(n.nodeType===1)enhance(n.parentElement||document)})})}).observe(document.documentElement,{childList:true,subtree:true});
-new MutationObserver(function(){requestAnimationFrame(glideAll)}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+new MutationObserver(function(){requestAnimationFrame(function(){glideAll(true)})}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 addEventListener("resize",function(){document.querySelectorAll(".ax-glide-host").forEach(function(h){glide(h,false)})});
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){enhance(document)});else enhance(document);
 window.axReelButtons={enhance:enhance,glide:glide,progress:progress,version:"v1"};
@@ -4313,7 +4316,7 @@ body.ppt-on .ppt-deck #proof [data-authority-platform="bbb"] .auth-plate img{wid
 body.ppt-on .ppt-deck #proof [data-authority-platform="buildzoom"] .auth-plate img,body.ppt-on .ppt-deck #proof [data-authority-platform="cslb"] .auth-plate img{width:min(132px,100%)!important;height:auto!important}
 body.ppt-on .ppt-deck #proof [data-authority-platform="facebook"] .auth-plate img{width:min(118px,100%)!important;height:auto!important}
 body.ppt-on .ppt-deck #proof [data-authority-platform="instagram"] .auth-plate img{width:40px!important;height:40px!important}
-/* data-segmented-contrast v1: dark glide ground paired white ink, all widths (toggle escape) */
+/* data-segmented-contrast v2: glide ground re-sampled per theme both toggle directions (dark-to-light escape 28 Dec) */
 html[data-theme="dark"] body .ax-tab-glide{background-color:#3D5A68!important}
 html[data-theme="dark"] body .ax-glide-host.ax-glide-underline .ax-tab-glide{background-color:#52798C!important}
 html[data-theme="dark"] body .code-tab.is-active,html[data-theme="dark"] body .view-switch .btn-selector.is-active,html[data-theme="dark"] body .book-tabs .btn-selector.is-active{color:#FFFFFF!important}
