@@ -173,9 +173,9 @@ body.dock-suppressed .bottom-bar,body:not(.scrolled) .bottom-bar,body.at-reserve
 <div class="result" aria-live="polite"><b>Your readiness result</b><p id="seismicOut" style="margin:6px 0 12px"></p>
 <button type="button" class="btn-cta" id="seismicBook">Send this check with my inquiry</button></div></div></div>
 <div class="code-panel util-square-flow" id="permit" data-pattern="phase-mapper" role="tabpanel" data-code-panel="permit" hidden><p class="code-note">Roof squares, worked out live as you tap. One square covers 100 sq ft.</p><div class="card" data-card data-scroll-reveal id="permitTool">
-<label for="squareRange">Roof squares: <b id="squareVal" data-ax-range-bubble>120</b></label>
-<input class="" id="squareRange" type="range" min="20" max="300" step="10" value="120" aria-valuenow="120" aria-label="Square count">
-<p class="q">Roof pitch</p><div class="chips" data-group="ptype"><button type="button" class="btn-selector is-active" aria-pressed="true">Shingle</button><button type="button" class="btn-selector" aria-pressed="false">Medium pitch</button><button type="button" class="btn-selector" aria-pressed="false">Steep pitch</button></div>
+<label for="squareRange">Roof squares: <b id="squareVal" data-ax-range-bubble>22</b></label>
+<input class="" id="squareRange" type="range" min="10" max="60" step="1" value="22" aria-valuenow="22" aria-label="Square count">
+<p class="q">Roof pitch</p><div class="chips" data-group="ptype"><button type="button" class="btn-selector is-active" aria-pressed="true">Low pitch</button><button type="button" class="btn-selector" aria-pressed="false">Medium pitch</button><button type="button" class="btn-selector" aria-pressed="false">Steep pitch</button></div>
 <p class="q">Tear-off choice</p><div class="chips" data-group="structure"><button type="button" class="btn-selector is-active" aria-pressed="true">Yes, full tear-off</button><button type="button" class="btn-selector" aria-pressed="false">Overlay if allowed</button><button type="button" class="btn-selector" aria-pressed="false">Not sure</button></div>
 <div class="result" aria-live="polite"><b>Your squares estimate</b><ol id="permitOut" style="margin:8px 0 12px;padding-left:20px"></ol>
 <button type="button" class="btn-cta" id="permitBook">Send this check with my inquiry</button></div></div></div>
@@ -201,7 +201,7 @@ body.dock-suppressed .bottom-bar,body:not(.scrolled) .bottom-bar,body.at-reserve
 <div class="dts" data-dts data-ranked-tags="v1"><p class="q" id="dts-q">8 · Rank what matters most</p>
 <p class="dts-sub">Drag, or use the handle keys, to order your needs. Adolfo and Michael reply in that order.</p>
 <label for="dts-in">Your needs, most important first</label>
-<div class="well"><ul class="tags" data-tags></ul><input id="dts-in" data-in type="text" placeholder="Gutter overflow, calm morning, family photos…" autocomplete="off" aria-describedby="dts-msg"></div>
+<div class="well"><ul class="tags" data-tags></ul><input id="dts-in" data-in type="text" placeholder="Gutter overflow, steep pitch, skylight flashing…" autocomplete="off" aria-describedby="dts-msg"></div>
 <div class="row"><p data-msg id="dts-msg" aria-live="polite"></p><button class="btn ghost" type="button" data-clear data-ax-hold="v1" aria-label="Hold to clear all ranked needs">Hold to clear all</button></div>
 <p class="sr" data-live aria-live="polite"></p></div>
 <div class="result" aria-live="polite"><b id="studioScore" data-odometer></b><p id="studioOut"></p>
@@ -338,18 +338,18 @@ function scopeText(){
   return 'Crew arrives '+t(h+10)+' · Materials arrive '+(((h+11+11)%12)+1)+':30 PM · Inspection '+cer+' · Walkthrough '+port+' min · Cleanup after repair · Final walkthrough about '+t(h+18)+'. '+squares+' squares, '+groupVal('condition').toLowerCase()+', '+groupVal('finish').toLowerCase()+'. Example timeline, confirmed with Roof Repair &amp; Construction Inc.';
 }
 function seismicText(){
-  var kinds=parseInt(groupVal('age'))||6,arr=groupVal('foundation'),con=groupVal('signs'),score=100;
-  if(arr==='None yet')score-=35;else if(arr==='Few known')score-=20;else if(arr==='Mostly')score-=8;
-  if(con==='Not yet')score-=25;else if(con==='Ceiling stain')score-=12;else if(con==='Not sure')score-=15;
+  var roof=groupVal('age'),work=groupVal('foundation'),path=groupVal('signs'),score=100;
+  if(work==='Not sure yet')score-=20;else if(work==='Full replacement')score-=5;
+  if(path==='Ask the crew')score-=15;else if(path==='Structural change')score-=10;
   score=Math.max(score,5);
-  var act=score>=85?'Your shortlist is ready: Adolfo confirms availability and fit with each roof.':score>=60?'Good start: Adolfo narrows this list with your date and square count.':'Start with a free inspection: Adolfo and Michael confirm the scope with you in writing before work starts.';
-  return 'Your readiness result '+score+' / 100 across '+kinds+' checks. '+act;
+  var act=score>=85?'Adolfo confirms license, workers comp and the permit path for your roof in writing.':score>=60?'Good start: Adolfo confirms the remaining license and permit details with you.':'Start with a free inspection: Adolfo and Michael confirm the scope with you in writing before work starts.';
+  return 'Your readiness result '+score+' / 100 for a '+roof.toLowerCase()+' roof, '+work.toLowerCase()+', '+path.toLowerCase()+'. '+act;
 }
 function permitList(){
-  var g=parseInt((document.getElementById('squareRange')||{}).value)||120,style=groupVal('ptype'),flip=groupVal('structure');
-  var per=style==='Long tables of 10'?10:8,tables=Math.ceil(g/per);
-  var rows=[g+' squares · about '+(g*100)+' sq ft of roof','Material guide: '+(g>40?'large roof, crew measures on site':g>25?'standard re-roof scope':'compact roof scope'),'Waste and pitch allowance confirmed at inspection'];
-  rows.push(flip==='Room flip'?'Full tear-off: deck inspected before new underlayment':flip==='Not sure'?'Crew confirms repair timing with you':'Overlay if allowed flashing planned into the timeline, crew moves straight to installation');
+  var g=parseInt((document.getElementById('squareRange')||{}).value)||22,pitch=groupVal('ptype'),tear=groupVal('structure');
+  var rows=[g+' squares · about '+(g*100).toLocaleString('en-US')+' sq ft of roof · '+pitch.toLowerCase(),
+  g>40?'Large roof: the crew measures every slope on site before pricing':g>25?'Standard re-roof scope: material, waste and pitch allowance confirmed at inspection':'Compact roof scope: material, waste and pitch allowance confirmed at inspection'];
+  rows.push(tear==='Yes, full tear-off'?'Full tear-off: deck inspected before new underlayment':tear==='Overlay if allowed'?'Overlay if allowed: existing layers and code checked first':'Tear-off or overlay confirmed in writing after inspection');
   return rows;
 }
 function studio(){
@@ -402,13 +402,15 @@ $('#rescheduleBtn').addEventListener('click',function(){
 var sections=$$('[data-app-screen][data-section-name]');
 function onScroll(){
   var y=window.scrollY;
-  document.body.classList.toggle('scrolled',y>480);
-  var hdr=$('header[data-editorial-header]');if(hdr)hdr.classList.toggle('is-scrolled',y>=40);
-  var second=sections[1];
-  var on=second&&second.getBoundingClientRect().top<=window.innerHeight*0.3;
-  document.body.classList.toggle('section-pill-on',!!on);
+  var ppt=document.body.classList.contains('ppt-on');
   var current=sections[0];
   sections.forEach(function(s){if(s.getBoundingClientRect().top<=window.innerHeight*0.3)current=s});
+  var pastFirst=!!(current&&current!==sections[0]);
+  document.body.classList.toggle('scrolled',ppt?pastFirst:y>480);
+  var hdr=$('header[data-editorial-header]');if(hdr)hdr.classList.toggle('is-scrolled',ppt?pastFirst:y>=40);
+  var second=sections[1];
+  var on=ppt?pastFirst:(second&&second.getBoundingClientRect().top<=window.innerHeight*0.3);
+  document.body.classList.toggle('section-pill-on',!!on);
   if(current){
     $('#pillName').textContent=current.dataset.sectionName;
     $('#pillDot').style.color=current.dataset.dot||'#A63D12';
@@ -3285,9 +3287,10 @@ if(split&&top){split.addEventListener('input',function(){top.style.clipPath='ins
 function active(sec,group){var el=document.querySelector(sec+' [data-group="'+group+'"] .is-active');return el?el.textContent.trim():'';}
 var roofMap={'Shingle':'Los Angeles, Glendale and Pasadena','Flat':'Burbank, Santa Clarita and Sherman Oaks','Tile':'Los Angeles, Pasadena and Glendale','Metal':'Santa Monica, Beverly Hills and Malibu'};
 function roofFit(){var out=document.getElementById('seismicOut');if(!out)return;var s=active('#code','age'),g=active('#code','foundation'),v=active('#code','signs');
-out.textContent='Start with '+(roofMap[s]||'Los Angeles and Pasadena')+' for '+g+' squares, '+v.toLowerCase()+'.';}
-function squareFit(){var out=document.getElementById('permitOut');if(!out)return;var n=document.getElementById('squareVal').textContent.trim(),s=active('#code','ptype');
-out.innerHTML='';['For '+n+' squares, Adolfo shortlists '+s.toLowerCase()+' roofs she knows well.','Email plans sunset flashing around your inspection time.','Send this fit with your inquiry and Adolfo replies with the next steps.'].forEach(function(x){var li=document.createElement('li');li.textContent=x;out.appendChild(li);});}
+out.textContent=s+' roof · '+g+' · '+v+'. Adolfo confirms license and permit in writing.';}
+function squareFit(){var out=document.getElementById('permitOut');if(!out)return;var n=document.getElementById('squareVal').textContent.trim(),s=active('#code','ptype'),t=active('#code','structure');
+var tear=t==='Yes, full tear-off'?'Full tear-off: deck and flashing checked before new underlayment.':t==='Overlay if allowed'?'Overlay only if the existing roof and code allow; crew confirms.':'Crew checks layers and confirms tear-off or overlay in writing.';
+out.innerHTML='';[n+' squares is about '+(parseInt(n,10)*100).toLocaleString('en-US')+' sq ft at '+s.toLowerCase()+'.',tear,'Send with your inquiry; Adolfo confirms the count at inspection.'].forEach(function(x){var li=document.createElement('li');li.textContent=x;out.appendChild(li);});}
 function studio(){var out=document.getElementById('studioOut'),sum=document.getElementById('scopeOut');if(!out)return;
 var plan=active('#planner','project'),g=active('#planner','size'),cap=active('#planner','condition'),ven=active('#planner','finish'),time=active('#planner','timing');
 var txt=plan+' on a '+cap.toLowerCase()+' roof, '+g.toLowerCase()+'. Access: '+ven.toLowerCase()+'. Preferred window: '+time.toLowerCase()+'. Free inspection, written estimate, nothing held.';
@@ -4411,6 +4414,21 @@ html[data-theme="light"] body .code-tab.is-active{color:#10222E!important}
  #process #faq details{padding:var(--size-0) 0!important}
  #process #faq summary{min-height:calc(var(--size-7) + var(--size-0))!important;padding:calc(var(--size-1) + var(--size-0)) 0!important}
  #process #faq details p{margin:var(--size-0) 0 var(--size-1-5)!important;line-height:1.38!important}
+}
+</style><style data-estimator-fix="v1">
+@media(max-width:767px){
+ body.ppt-on .ax-section-pill{max-width:calc(100vw - 175px)!important;padding:0 10px!important;gap:4px!important}
+ body.ppt-on #code #permitTool{padding-top:8px!important}
+ body.ppt-on #code #permitTool>label{margin-top:2px!important}
+ body.ppt-on #code #permit .q{margin:6px 0 4px!important}
+ body.ppt-on #code #permitTool .chips{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ body.ppt-on #code #permitTool .chips .btn-selector{font-size:13px!important;padding:4px 6px!important;min-width:0!important;white-space:normal!important}
+ body.ppt-on #code #permitOut{grid-template-columns:1fr!important;margin:2px 0 6px!important;font-size:14px!important;line-height:1.3!important}
+ body.ppt-on #code #permitOut li{margin-bottom:4px!important}
+ body.ppt-on #code #permit .result{margin-top:6px!important;padding:8px 12px 10px!important}
+ body.ppt-on #process>.wrap{padding-bottom:28px!important}
+ body.ppt-on #process #faq .card{flex:none!important}
+ body.ppt-on #reserve form>p:has(>.btn-cta)::after{content:"";position:absolute;left:0;right:0;top:100%;height:160px;background:var(--surface)}
 }
 </style></body>
 </html>
