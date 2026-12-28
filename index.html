@@ -263,7 +263,7 @@ body.dock-suppressed .bottom-bar,body:not(.scrolled) .bottom-bar,body.at-reserve
 <p class="ax-footer-line">Adolfo and Michael. Roof repair, replacement and structural work in Los Angeles and Southern California.</p>
 <div class="ax-footer-grid ax-footer-contact">
 <div class="ax-footer-card" data-footer-slot="contact"><h3>Contact</h3><a class="ax-contact-call ax-call-sign" href="tel:+13234741088" data-call-sign="v1" data-call-slot="contact" data-call-bound="true" aria-label="Call the crew (323) 474-1088"><span>Call the crew</span><small>(323) 474-1088</small></a><a class="ax-contact-call" href="mailto:info@roofrepairsca.com"><span>Email the crew</span><small>info@<wbr>roofrepairsca.com</small></a><a href="mailto:info@roofrepairsca.com">info@<wbr>roofrepairsca.com</a><span>3171 Los Feliz Blvd #208, Los Angeles, CA 90039</span></div>
-<div class="ax-footer-card ax-footer-authority" data-footer-slot="authority"><h3>Verified</h3><div class="ax-cred-row"><span>Google 4.9 · 65</span><span>BuildZoom License active</span><span>Instagram @roofrepairsandconstruction</span><span>BuildZoom · license active</span></div></div>
+<div class="ax-footer-card ax-footer-authority" data-footer-slot="authority"><h3>Verified</h3><div class="ax-cred-row"><span>Google 4.9 · 65</span><span>BuildZoom License active</span><span>Instagram @<wbr>roofrepairsandconstruction</span><span>CSLB 1144009 CLEAR</span></div></div>
 <div class="ax-footer-card" data-footer-slot="social"><h3>Social</h3><a href="https://www.instagram.com/roofrepairsandconstruction/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/permalink.php?story_fbid=pfbid05W1AvfmDktvHQ5ffpXRuXDdXVjkvEGC5FyFcguHkpexBPAbBd1Z5G4XNJxhpJtwrl&amp;id=61585827411146" target="_blank" rel="noopener">Facebook</a><a href="https://www.cslb.ca.gov/1144009" target="_blank" rel="noopener">CSLB license</a></div><nav class="ax-footer-card ax-footer-nav" data-footer-slot="nav" aria-label="Footer"><h3>Explore</h3><a href="#services">Services</a><a href="#projects">Projects</a><a href="#planner">Roof Studio</a><a href="#reserve">Book free inspection</a></nav>
 </div>
 <p class="ax-footer-legal" data-footer-slot="legal">© Roof Repair &amp; Construction Inc. Preview by Axney. Nothing held, charged or sent.</p>
@@ -4376,5 +4376,37 @@ html[data-theme="light"] body .code-tab.is-active{color:#10222E!important}
 }
 [data-theme="dark"] .bbb-light{display:block!important}
 [data-theme="dark"] img[src*="logo-cslb"]{filter:brightness(2.35) saturate(1.05)!important}
+</style><style id="ax-0715-fix">
+.ax-review-dot{background:transparent!important;box-shadow:var(--shadow-none,none)!important}
+.ax-review-dot::after{width:var(--size-2)!important;height:var(--size-2)!important}
+.ax-review-dot.is-active::after{width:var(--size-6)!important;height:var(--size-2)!important;border-radius:var(--radius-5)!important;background:#E86A17!important;opacity:1!important}
+[data-theme="dark"] [data-authority-platform="cslb"] .auth-plate img,[data-theme="dark"] [data-authority-hero="cslb"] img{filter:brightness(3.4) contrast(1.15) saturate(1.1) drop-shadow(0 0 1px rgba(255,255,255,.65))!important}
+.ppt-deck #proof [data-authority-platform="instagram"] .auth-num{white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;font-size:calc(var(--size-2-5) + var(--size-0) / 4)!important;letter-spacing:-.03em!important;line-height:1.2!important}
+.ax-cred-row span{word-break:normal!important;overflow-wrap:normal!important}
+#contact .ax-cred-row span:nth-child(3){font-size:calc(var(--size-2) + var(--size-0) / 4)!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;letter-spacing:-.02em}
+@media(max-width:767px){
+ .ax-section-pill{max-width:calc(50vw - calc(var(--size-8-5) + var(--size-0)))!important}
+ #owners .lede{margin:var(--size-1) 0 var(--size-2)!important;font-size:calc(var(--size-3-5) + var(--size-0))!important;line-height:1.35!important}
+ #owners .ax-owner-card{padding:var(--size-2-5)!important}
+ #owners .ax-owner-card img{height:var(--size-8-5)!important}
+ #owners .ax-owner-card h3{font-size:calc(var(--size-4-5) + var(--size-0))!important;line-height:1.12!important;margin:var(--size-1-5) 0 var(--size-0)!important}
+ #owners .ax-owner-card p{font-size:calc(var(--size-3) + var(--size-0))!important;line-height:1.32!important;margin:var(--size-0) 0!important}
+ #owners .ax-owner-strip{padding:var(--size-2) var(--size-3)!important;margin:var(--size-2) 0!important}
+ #owners .ww-split{margin:var(--size-1-5) 0 0!important}
+ #owners .ww-split-stage{height:var(--size-8-5)!important;aspect-ratio:auto!important}
+ #owners .ww-split-ctl{margin-top:var(--size-1)!important;gap:var(--size-0)!important;font-size:calc(var(--size-3) + var(--size-0))!important}
+ #owners .ww-split-ctl input{height:var(--size-6)!important;margin:0!important}
+ #reserve form>p:has(>.btn-cta){bottom:calc(var(--size-10) - var(--size-0))!important;z-index:5!important;box-shadow:0 calc(var(--size-10) + var(--size-2)) 0 var(--surface)!important}
+ #reserve .card{padding-bottom:calc(var(--size-10) + var(--size-3))!important;scroll-padding-bottom:var(--size-12)!important}
+ #process .wrap{gap:var(--size-1-5)!important}
+ #process .card{padding:var(--size-2-5) var(--size-3-5)!important}
+ #process .ledger span{font-size:calc(var(--size-3) + var(--size-0))!important;line-height:1.36!important}
+ #process .route-line{margin:var(--size-1-5) 0 0!important}
+ #process .faq-head{margin:var(--size-0) 0 var(--size-1)!important;font-size:var(--size-5)!important}
+ #process #faq .card{padding:var(--size-1-5) var(--size-3-5)!important}
+ #process #faq details{padding:var(--size-0) 0!important}
+ #process #faq summary{min-height:calc(var(--size-7) + var(--size-0))!important;padding:calc(var(--size-1) + var(--size-0)) 0!important}
+ #process #faq details p{margin:var(--size-0) 0 var(--size-1-5)!important;line-height:1.38!important}
+}
 </style></body>
 </html>
